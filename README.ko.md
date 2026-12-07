@@ -42,6 +42,8 @@ git clone https://github.com/1756141021/tag-skill ~/.pi/agent/skills/tag
 
 설치가 끝나면 Pi가 요청에 따라 자동으로 로드하게 할 수도 있고, `/skill:tag`를 입력해 수동으로 로드할 수도 있습니다.
 
+> 리팩터링 이전 구버전(v1) skill은 [`legacy-v1`](https://github.com/1756141021/tag-skill/tree/legacy-v1) 브랜치와 [`v1.1.0-legacy`](https://github.com/1756141021/tag-skill/releases/tag/v1.1.0-legacy) 릴리스에 보관되어 있습니다.
+
 ## 선택적 개인화 자료
 
 사용자는 필요에 따라 `references/`에 다음 파일을 만들 수 있습니다. 이 파일들은 개인 창작 선호도를 저장하며, skill 실행에 필수는 아닙니다.
@@ -69,7 +71,7 @@ OC 라이브러리가 없거나 라이브러리에 지정한 캐릭터가 없을
 
 ### NovelAI（NAI）
 
-영어 자연어 동작 설명에 Danbooru TAG를 함께 사용하며, `{tag}`, `1.2::tag::`, `[tag]`와 같은 NovelAI 가중치 문법으로 변환합니다.
+영어 자연어 동작 설명에 Danbooru TAG를 함께 사용하며, `{tag}`, `1.4::tag ::`, `[tag]`와 같은 NovelAI V5 가중치 문법을 사용합니다.
 
 ### Anima
 

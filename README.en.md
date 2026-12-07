@@ -42,6 +42,8 @@ git clone https://github.com/1756141021/tag-skill ~/.pi/agent/skills/tag
 
 After installation, you can let Pi load the skill automatically or enter `/skill:tag` to invoke it manually.
 
+> Looking for the pre-refactor v1 skill? It is archived on the [`legacy-v1`](https://github.com/1756141021/tag-skill/tree/legacy-v1) branch and in Release [`v1.1.0-legacy`](https://github.com/1756141021/tag-skill/releases/tag/v1.1.0-legacy).
+
 ## Optional Personalization Files
 
 Users can create the following files in `references/` as needed. They store personal creative preferences and are not required for the skill to run.
@@ -69,7 +71,7 @@ Use English natural-language action descriptions together with Danbooru TAGs, al
 
 ### NovelAI (NAI)
 
-Use English natural-language action descriptions together with Danbooru TAGs, converted to NovelAI weight syntax such as `{tag}`, `1.2::tag::`, and `[tag]`.
+Use English natural-language action descriptions together with Danbooru TAGs, using NovelAI V5 weight syntax such as `{tag}`, `1.4::tag ::` (leave a space before the closing `::`), and `[tag]`.
 
 ### Anima
 
