@@ -2,13 +2,15 @@
 
 [简体中文](README.md) | [English](README.en.md) | [한국어](README.ko.md) | [Русский](README.ru.md)
 
-A skill for creating AI image-generation prompts. Based on requirements for characters, actions, composition, environment, and style, it generates prompts suited to different image models.
+An AI image-generation prompt authoring skill designed primarily for **NovelAI V5** (with built-in support for Stable Diffusion, Anima, and Krea 2). By combining single-canvas attention budgeting, cross-disciplinary composition principles, and concept-serving materiality, it turns brief cues into ready-to-render prompts.
 
-If you like it, give the repository a star.
+If you find it useful, please give the repository a star ⭐
+
+> Looking for the pre-refactor v1 skill? It is archived in full on the [`legacy-v1`](https://github.com/1756141021/tag-skill/tree/legacy-v1) branch and in Release [`v1.1.0-legacy`](https://github.com/1756141021/tag-skill/releases/tag/v1.1.0-legacy).
 
 ## Installation
 
-This skill requires no additional dependencies. Just clone the repository into the appropriate skills directory.
+No external dependencies are required. Clone this repository into your agent's `skills` directory.
 
 ### Claude Code
 
@@ -24,7 +26,7 @@ macOS / Linux:
 git clone https://github.com/1756141021/tag-skill ~/.claude/skills/tag
 ```
 
-After installation, you can let Claude invoke the skill automatically or enter `/tag` to invoke it manually. If `.claude/skills` was created for the first time after the current Claude Code session started, restart Claude Code.
+Once installed, Claude can invoke the skill automatically on drawing requests, or you can run `/tag` manually. Restart Claude Code if `.claude/skills` was created for the first time during an active session.
 
 ### Pi
 
@@ -40,52 +42,54 @@ macOS / Linux:
 git clone https://github.com/1756141021/tag-skill ~/.pi/agent/skills/tag
 ```
 
-After installation, you can let Pi load the skill automatically or enter `/skill:tag` to invoke it manually.
+Once installed, Pi can load the skill automatically or via `/skill:tag`.
 
-> Looking for the pre-refactor v1 skill? It is archived on the [`legacy-v1`](https://github.com/1756141021/tag-skill/tree/legacy-v1) branch and in Release [`v1.1.0-legacy`](https://github.com/1756141021/tag-skill/releases/tag/v1.1.0-legacy).
+## v2 Architecture & Creative Workflow
+
+Routine single-character SFW creation requires zero external pre-reads beyond `SKILL.md`. Every new prompt conceives a fresh scene from scratch, while local edits modify only the requested span and preserve all remaining wording, order, and weights.
+
+1. **Single-Canvas Attention Budgeting**
+   - **Concentrated Close/Mid-Shot Impact**: For emotion, intimate interaction, tactile collision, or single-focus twists, pushes the camera into close-up or medium range and simplifies `60%–80%` of secondary surroundings into clean color planes, soft bokeh, or directional shadow bands.
+   - **Full-Bleed Graphic Poster & Grand Scale**: Uses full-bleed color cuts and 2D-meets-3D contrast for posters, or matches tag granularity strictly to pixel scale in sweeping architectural/natural scenes (keeping distant tiny figures to silhouette, color contrast, and broad gesture).
+2. **Four Aesthetic Pillars & Elastic Materiality**
+   Breaks dead-center camera-staring wallpaper habits through breathable framing, cross-domain conceptual contrast, clear warm/cool colored shadows, and palpable surface materiality — scaling prompt length freely from stark minimalism to rich multi-layer craft clusters.
+3. **Sentence-Tag Synergy & On-Demand Modules**
+   Opens with 1–2 concise English sentences locking spatial perspective and the core visual hook, followed by layered Danbooru tags, physical prop-support phrases, and `1.3::... ::`–`2::... ::` emphasis weights. Specialized modules under `references/` load strictly when triggered.
 
 ## Optional Personalization Files
 
-Users can create the following files in `references/` as needed. They store personal creative preferences and are not required for the skill to run.
+Users can maintain the following local files under `references/` as needed (`oc-library.md` is gitignored by default to protect private character data):
 
-- **OC appearance library** (`oc-library.md`): Stores visible features such as hair color, eye color, hairstyle, body type, and species traits by character name. When you specify a character, the skill extracts these features and integrates them into the prompt according to the image's visual flow instead of copying the template wholesale.
-- **Creative context** (`context-anchor.md`): Stores creative conventions, language habits, and vocabulary preferences that you want to use over the long term.
-
-When you do not have an OC library, or the specified character is not in the library, provide the character's appearance directly in your request.
-
-## Sources and Acknowledgements
-
-The creative method behind this skill was distilled from the TAG codex by **戒红所** (`red_relief_reformatory`) and incorporates the author's own understanding of prompts and small creative touches. The original source of the method is credited here.
-
-![Source author: 戒红所](assets/source-author.png)
-
-This repository organizes the codex's creative techniques into an executable skill workflow and platform-specific output rules.
-
-The initial distillation of this skill was completed during the Opus 4.6 era and carried out with Opus 4.6. Because of limitations in the model's capabilities and in the way the material was organized at the time, its results may be less effective than those produced by redistilling it with Fable or another current model.
+- **OC Appearance Library** (`oc-library.md`): Stores visible traits (hair/eye color, hairstyle, build, species features) under `### Character Name`. The skill reads only the matched section, converts legacy `(tag:1.2)` and underscores to NAI V5 syntax, and scatters traits naturally along the image's sightline.
+- **Creative Context & Persona** (`context-anchor.md`): Stores adult-tag technical declarations and out-of-code-block conversational persona settings (strictly kept out of image prompts).
 
 ## Supported Formats
 
-### Stable Diffusion (SD)
+### NovelAI V5 (Default)
 
-Use English natural-language action descriptions together with Danbooru TAGs, along with A1111 weight syntax such as `(tag:1.3)`, `[tag]`, and `BREAK`.
+Outputs a single copy-pasteable English prompt block combining space-separated Danbooru tags, concise natural-language spatial/interaction phrases, `{tag}` / `[tag]`, `1.4::tag ::` (with a space before closing `::`), and on-demand inline negative weights `-1::tag ::`. Covers V5 complexity dials, 32-channel alpha transparency vs. sheer fabric tags, `|` multi-character partitioning (up to 22 characters), and double-quoted in-image text positioning.
 
-### NovelAI (NAI)
+### Stable Diffusion (SD) & Anima
 
-Use English natural-language action descriptions together with Danbooru TAGs, using NovelAI V5 weight syntax such as `{tag}`, `1.4::tag ::` (leave a space before the closing `::`), and `[tag]`.
-
-### Anima
-
-Use **SD TAG + natural-language descriptions**. Natural language handles actions, poses, character interactions, and spatial relationships; SD TAG handles appearance, clothing, scenes, and visual effects.
+Switches to English phrases + Danbooru TAGs + A1111 weight syntax (`(tag:1.3)`, `[tag]`, `BREAK`, `AND`, alternating `[a|b]`, and step-scheduled `[from:to:step]`) when explicitly requested.
 
 ### Krea 2
 
-Use **Chinese natural language only**, with a complete description of the subject, action, pose, composition, environment, lighting, and visual style. Do not use Danbooru TAGs or weight syntax.
+- **Standard Illustration**: Outputs a single cohesive paragraph in Chinese natural language without Danbooru tags or bracket weights.
+- **Graphic Poster Mode**: When Krea 2 poster design is specified, outputs detailed multi-paragraph pure English prose covering palette hierarchy, typography in double quotes, spatial grid division, and foreground/background occlusion.
 
-> No dedicated research has yet been conducted on Anima and Krea 2. The text above records the output formats agreed upon at this stage; it does not represent systematic validation or optimization for the models' characteristics.
+## Sources & Evolution
 
-## Creative Results
+The foundational method of this skill was distilled from the TAG codex by **戒红所** (`red_relief_reformatory`), enriched with the author's prompt engineering insights.
 
-The following four sets of results all begin by inferring the characters' appearances from reference images. The skill then freely designs the actions, compositions, scenes, and color schemes while preserving each character's distinctive features.
+![Source author: 戒红所](assets/source-author.png)
+
+- **v1 (Initial Distillation)**: Created during the Opus 4.6 era to organize codex techniques into platform workflows (archived on [`legacy-v1`](https://github.com/1756141021/tag-skill/tree/legacy-v1)).
+- **v2 (Architecture & Aesthetic Refactor)**: Redesigned around human visual attention, NovelAI V5 latent & Danbooru corpus mechanics, classic poster design, fine-art lighting, cinema staging, and East Asian spatial poetics — blind-tested on zero-context **Claude Opus 5.5** for zero overfitting across both everyday character scenes and heavy-materiality art modes.
+
+## Historical Creative Examples (v1 Archive)
+
+The four examples below were generated by inferring character appearance from reference images and freely designing pose, framing, and palette:
 
 ### 1. Amethyst and Ink Wings
 
@@ -147,15 +151,22 @@ A burgundy-haired woman twists toward the viewer, lifting a translucent sleeve a
 
 ```text
 tag/
-├─ assets/                  # Source images
-├─ examples/                # Creative results
-├─ LICENSE                  # MIT License
-├─ SKILL.md                 # Skill rules and workflow
-├─ README.md                # Chinese project and format documentation
-├─ README.en.md             # English README
-├─ README.ko.md             # 한국어 README
-├─ README.ru.md             # Русский README
-└─ references/              # General creative methods and syntax references
+├─ assets/                      # Source attribution graphic
+├─ examples/                    # Archived sample renders
+├─ LICENSE                      # MIT License
+├─ SKILL.md                     # Core entry: scene attention modes, aesthetic pillars & routing
+├─ README.md                    # Chinese documentation
+├─ README.en.md                 # English README
+├─ README.ko.md                 # 한국어 README
+├─ README.ru.md                 # Русский README
+└─ references/                  # On-demand specialist modules
+   ├─ characters.md             # Private OC sightline scatter & fanart IP verification rules
+   ├─ nai-v5.md                 # NAI V5 exclusive tags, alpha vs. sheer, corpus pitfalls, | & text
+   ├─ visual-craft.md           # Pure visual composition & single-medium heavy materiality mode
+   ├─ nsfw.md                   # Adult composition, physics, source#/target# & container mechanics
+   ├─ platforms.md              # SD / Anima & Krea 2 illustration / poster formats
+   ├─ context-anchor.md         # NSFW technical declaration & outside-block chat persona
+   └─ oc-library.md             # [Optional, gitignored] Personal OC appearance library
 ```
 
 ## License
