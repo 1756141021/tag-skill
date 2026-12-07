@@ -127,21 +127,3 @@
 - 城市海洋：`whale in sky, gigantic whale, sitting on whale, jellyfish, octopus` — 鲸鱼在城市上空飞行
 
 **最好的幻想不是"不可能的事物"，是"不可能的组合中找到逻辑自洽"。** 金鱼在体内游泳，因为身体成了水族箱——容器的逻辑是自洽的。
-
----
-
-## 自然语言的三种核心用法
-
-**1. 空间关系**（tag 做不到）
-- `the girl's body is wrapped in chains` — 比 `chain, bondage` 精确
-- `the cat lies at the girl's feet` — tag 无法指定猫在哪里
-
-**2. 构图指令**（导演指令）
-- `leave 2/3 of the space blank and the background should be white` — 留白比例
-- `something close to the camera for a greater depth of field` — 景深安排
-
-**3. 概念融合**（创造不存在的 tag）
-- `ink-wash qipao with holographic chiffon` — 水墨旗袍 + 全息雪纺
-- `peach soda iris (pink-orange outer layer, crystal blue inner layer)` — 用括号解释自造概念
-
-**自然语言不做什么**：不替代基础 tag（姿势、表情、服装类型）。骨架用 tag，关系和氛围用自然语言。

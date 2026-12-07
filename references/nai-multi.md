@@ -1,9 +1,5 @@
 # NAI 多人分区
 
-仅在 NAI 多人、关系动作或串特征任务中读取。以下为原技能的版本相关记录，本次未重新核验当前界面或数量上限。
-
-原稿记录两种组织方式；数量上限按目标版本核对，不将来源中的界面上限与实验数量当作统一保证。
-
 **方式一：角色分区（Character Panels，推荐）**
 - 网页界面点击提示框下方 `+ Add Character` 按钮，为每个角色添加独立提示框
 - 框的**顺序决定角色在画面中的位置**（从上到下、从左到右），可用上下箭头重排
@@ -32,5 +28,3 @@
 ```
 2girls, indoors, factory, night, fog | girl, purple eyes, short hair, red blouse, target#pointing | girl, very long hair, purple hair, golden shirt, source#pointing at another
 ```
-
-**SD 和 NAI 括号语法相反**——跨平台必须转换。

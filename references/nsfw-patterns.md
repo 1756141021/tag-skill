@@ -6,11 +6,11 @@
 
 ## 非直觉技法
 
-### target# / source# 动作定向
-多角色场景中精确指定谁做、谁受：
-- target#anal fisting = 指定承受者
-- source#grabbing = 指定施加者
-避免 AI 混淆施受关系。
+### source# / target# / mutual# 动作定向
+多角色场景中精确指定施受关系，避免 AI 混淆：
+- `source#grabbing` / `source#fingering` = 施加者
+- `target#anal fisting` / `target#fingering` = 承受者
+- `mutual#hand in another's panties` = 双方互相
 
 ### 负权重擦除
 -2::arm support:: = 主动压制元素出现。比 negative prompt 更精准，因为是在正面 prompt 内局部生效。
@@ -52,12 +52,6 @@ price list on wall = 场景中的羞辱性信息
 - police hat + crop top + micro shorts + no panties = 色情警察
 - maid headdress + naked apron + nude = 裸体女仆
 公式化思维，可以套用到任何职业。
-
-### 男性存在感光谱
-男性存在感是一个滑块，不是开关。**默认不露脸，但不写 `faceless`**——该词会让模型额外补画一张脸。
-裁切法（推荐）：`1boy, hetero` + `head out of frame`，自然语言写死“他的头在画框外、女角的脸留在画框内”。
-再退一步：disembodied penis（仅器官）- invisible man（暗示有人在场）- solo focus（纯女性画面）
-越往右，男性占的视觉权重越低、镜头越集中在女角脸上。
 
 ---
 
@@ -164,13 +158,6 @@ linked gag 是双人百合场景的冷门秘密武器。
 - strap slip / areola slip = 刚好露出
 - panties aside = 拨开但未脱
 - panties around one leg = 仅一条腿挂着
-保留部分服装的张力比全裸更有戏剧性。
-
-### source# / target# / mutual# 完整用法
-- source#fingering = 施加方
-- target#fingering = 承受方
-- mutual#hand in another's panties = 双方互相
-几乎所有双人场景都应使用。
 
 ### 日常容器替换法
 日常动作 + 性暗示内容物，模型接受"行为框架"因为动作本身正常：
@@ -246,33 +233,3 @@ blue slime on legs = 只有腿部残留，暗示形态不稳定
 **不描述行为本身，而是描述行为的容器、痕迹、前置状态和后续状态。**
 用精确的位置词、分屏结构、source/target 语法替代模糊的"正在做什么"。
 这让生成更稳定，也让画面更具叙事性。
-
----
-
-## 实战方法论
-
-### 灵魂元素最前
-想清楚"这张图的灵魂是什么"，那就是第一个 tag。
-
-### 权重的真正逻辑
-不是"重要就加权"，而是"模型不容易自己做到的才加权"：
-- 复杂姿势、非常规视角、特殊概念 → 加权
-- breasts, nipples, blush 这些模型本来就懂的 → 不加权
-- 串越长，关键元素越容易被稀释，所以长串权重层数更高
-
-### 组合打包权重
-一组语义相关的 tag 用一个大括号包起来：
-{ahegao,rolling eyes,orgasm,fucked silly}
-{{{steaming body,heavy breathing,female orgasm,sweat,blush,saliva}}}
-告诉模型"这些是一体的，要一起出现"。
-
-### 半遮半掩胜过全裸
-torn clothes / clothes pull / panties aside / see-through / wet clothes
-保留部分服装的张力比 nude 更有戏剧性。
-
-### 环境是叙事不是背景
-不只写 indoors，而是具体到：bar counter,slot machine / train interior,crowd / stone wall,dungeon,chain
-但也不要写太多——如果重点是人物，环境 2-3 词够了。
-
-### prompt 复杂度与稳定性成反比
-最稳定：1角色 + 1姿势 + 1套服装 + 1场景。越复杂越不稳定。
